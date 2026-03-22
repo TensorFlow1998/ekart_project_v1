@@ -1,0 +1,175 @@
+@use '@angular/material' as mat;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+// ── Color Palette ──────────────────────────────────────────────────────────
+$primary-palette: mat.define-palette(mat.$indigo-palette, 600, 300, 900);
+$accent-palette: mat.define-palette(mat.$orange-palette, A400);
+$warn-palette: mat.define-palette(mat.$red-palette);
+
+$ekart-theme: mat.define-dark-theme((
+  color: (
+    primary: $primary-palette,
+    accent: $accent-palette,
+    warn: $warn-palette,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: "'Inter', sans-serif",
+  ),
+  density: 0,
+));
+
+@include mat.all-component-themes($ekart-theme);
+
+// ── CSS Custom Properties ──────────────────────────────────────────────────
+:root {
+  --bg-primary: #0f1117;
+  --bg-secondary: #1a1d27;
+  --bg-card: #1e2130;
+  --bg-hover: #252840;
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #e8eaf6;
+  --text-secondary: #9fa8da;
+  --text-muted: #5c6bc0;
+  --accent: #ff9100;
+  --accent-light: #ffb74d;
+  --primary: #5c6bc0;
+  --primary-light: #7986cb;
+  --success: #66bb6a;
+  --danger: #ef5350;
+  --warning: #ffca28;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 8px 40px rgba(92, 107, 192, 0.3);
+}
+
+// ── Global Reset & Base ────────────────────────────────────────────────────
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--bg-secondary);
+}
+
+// ── Scrollbar ──────────────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+// ── Typography ─────────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; color: var(--text-primary); }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+// ── Utility Classes ────────────────────────────────────────────────────────
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover { box-shadow: var(--shadow-hover); }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+
+  &.success { background: rgba(102, 187, 106, 0.15); color: var(--success); }
+  &.danger { background: rgba(239, 83, 80, 0.15); color: var(--danger); }
+  &.warning { background: rgba(255, 202, 40, 0.15); color: var(--warning); }
+  &.primary { background: rgba(92, 107, 192, 0.15); color: var(--primary-light); }
+  &.accent { background: rgba(255, 145, 0, 0.15); color: var(--accent-light); }
+}
+
+// ── Angular Material Overrides ─────────────────────────────────────────────
+.mat-mdc-raised-button.mat-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #7986cb 100%) !important;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.mat-mdc-raised-button.mat-accent {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%) !important;
+  color: #000 !important;
+  font-weight: 600;
+}
+
+.mat-mdc-card {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+// ── Loading Spinner ────────────────────────────────────────────────────────
+.loading-overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--text-secondary);
+}
+
+// ── Page Section ───────────────────────────────────────────────────────────
+.page-header {
+  padding: 2rem 0 1.5rem;
+
+  .page-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-subtitle {
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Error / Success snackbars
+.snack-success { background: var(--success) !important; color: #000 !important; font-weight: 600; }
+.snack-error { background: var(--danger) !important; color: #fff !important; font-weight: 600; }
+
+// ── Animations ─────────────────────────────────────────────────────────────
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.fade-in-up { animation: fadeInUp 0.4s ease forwards; }
